@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduHub India — Your Complete Learning Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════ LOGIN ══════ -->
+<div id="loginPage" class="page active">
+  <div class="login-bg">
+    <div class="login-orb orb1"></div>
+    <div class="login-orb orb2"></div>
+    <div class="login-orb orb3"></div>
+    <canvas id="loginCanvas"></canvas>
+  </div>
+  <div class="login-box">
+    <div class="login-brand">
+      <div class="login-brand-icon"><span>E</span></div>
+      <div class="login-brand-text">EduHub <span class="brand-tag">INDIA</span></div>
+    </div>
+    <h1 class="login-title">Welcome back,<br><span class="g-text">Scholar.</span></h1>
+    <p class="login-sub">India's #1 platform for Government Exams & Higher Studies</p>
+    <div class="field-group">
+      <label>USERNAME</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="off">
+      </div>
+    </div>
+    <div class="field-group">
+      <label>PASSWORD</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔒</span>
+        <input type="password" id="password" placeholder="Enter password">
+        <button class="eye-btn" onclick="togglePassword()" id="eyeBtn">👁</button>
+      </div>
+    </div>
+    <div class="login-hint">Demo: <code>admin</code> / <code>1234</code></div>
+    <button class="btn-login" id="loginBtn" onclick="login()">
+      <span id="loginBtnText">Sign In →</span>
+      <span id="loginBtnLoader" class="spin-loader" style="display:none"></span>
+    </button>
+    <div class="login-error" id="loginError">⚠ Incorrect credentials. Please try again.</div>
+  </div>
+</div>
+
+<!-- ══════ APP SHELL ══════ -->
+<div id="appShell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand" onclick="goHome()">
+      <div class="sb-brand-icon">E</div>
+      <span class="sb-brand-text">EduHub</span>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-nav-item active" id="sbnHome" onclick="goHome(); setSbActive('sbnHome')">
+        <span class="sb-nav-icon">🏠</span><span>Home</span>
+      </div>
+      <div class="sb-nav-item" id="sbnProfile" onclick="openProfile(); setSbActive('sbnProfile')">
+        <span class="sb-nav-icon">👤</span><span>Profile</span>
+      </div>
+      <div class="sb-nav-item" id="sbnBookmarks" onclick="showToast('Bookmarks coming soon!','info')">
+        <span class="sb-nav-icon">🔖</span><span>Bookmarks</span><span class="sb-badge">Soon</span>
+      </div>
+      <div class="sb-nav-item" id="sbnProgress" onclick="showToast('Progress tracking coming soon!','info')">
+        <span class="sb-nav-icon">📊</span><span>My Progress</span><span class="sb-badge">Soon</span>
+      </div>
+      <div class="sb-nav-item" id="sbnNotes" onclick="showToast('My Notes coming soon!','info')">
+        <span class="sb-nav-icon">📝</span><span>My Notes</span><span class="sb-badge">Soon</span>
+      </div>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user-card" onclick="openProfile()">
+        <div class="sb-avatar" id="sbAvatar">A</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sbUserName">Admin</div>
+          <div class="sb-user-level">Premium Scholar</div>
+        </div>
+      </div>
+      <button class="sb-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- TOPBAR (mobile) -->
+  <nav class="topbar">
+    <button class="topbar-menu" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-brand" onclick="goHome()">📚 EduHub</div>
+    <div class="topbar-actions">
+      <div class="topbar-avatar" onclick="openProfile()" id="topbarAvatar">A</div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" id="breadcrumb">
+      <span onclick="goHome()">🏠 Home</span>
+    </div>
+
+    <!-- ── HOME VIEW ── -->
+    <div id="viewHome">
+      <div class="home-hero">
+        <div class="hero-text">
+          <div class="hero-tag">🇮🇳 Made for India</div>
+          <h1 class="hero-title">Master Every <span class="g-text">Government Exam</span><br>& Higher Study</h1>
+          <p class="hero-sub">UPSC · TNPSC · NEET · JEE · SSC · RRB · Banking · 10th · 12th & more — all in one place.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-n" data-count="150">0</div><div class="hstat-l">Courses</div></div>
+          <div class="hstat"><div class="hstat-n" data-count="2400">0</div><div class="hstat-l">Videos</div></div>
+          <div class="hstat"><div class="hstat-n" data-count="800">0</div><div class="hstat-l">Past Papers</div></div>
+          <div class="hstat"><div class="hstat-n" data-count="12000">0</div><div class="hstat-l">Students</div></div>
+        </div>
+      </div>
+
+      <div class="section-label">Browse by Category</div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+
+    <!-- ── SUBJECTS VIEW ── -->
+    <div id="viewSubjects" style="display:none">
+      <div class="view-header">
+        <button class="back-btn" onclick="goHome()">← Back</button>
+        <div>
+          <div class="view-tag" id="levelTag"></div>
+          <h2 class="view-title" id="subjectsTitle">Select Subject</h2>
+        </div>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="subjectSearch" placeholder="Search subjects…" oninput="filterSubjects(this.value)">
+      </div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </div>
+
+    <!-- ── RESOURCES VIEW ── -->
+    <div id="viewResources" style="display:none">
+      <button class="back-btn" onclick="backToSubjects()">← Back to Subjects</button>
+      <div class="resource-hero">
+        <div class="resource-hero-icon" id="resourceHeroIcon">📐</div>
+        <div class="resource-hero-text">
+          <div class="view-tag" id="resourceTag"></div>
+          <h2 class="view-title" id="resourceTitle"></h2>
+          <p class="view-sub" id="resourceSub"></p>
+        </div>
+      </div>
+      <div class="resource-tabs" id="resourceTabs">
+        <button class="rtab active" onclick="switchTab('videos',this)">🎬 Videos</button>
+        <button class="rtab" onclick="switchTab('papers',this)">📄 Past Papers</button>
+        <button class="rtab" onclick="switchTab('current',this)">📝 Current Papers</button>
+        <button class="rtab" onclick="switchTab('notes',this)">📚 Notes</button>
+        <button class="rtab" onclick="switchTab('quiz',this)">🧠 Quiz</button>
+        <button class="rtab" onclick="switchTab('links',this)">🔗 References</button>
+      </div>
+      <div id="tab-videos"  class="tab-panel active"></div>
+      <div id="tab-papers"  class="tab-panel"></div>
+      <div id="tab-current" class="tab-panel"></div>
+      <div id="tab-notes"   class="tab-panel"></div>
+      <div id="tab-quiz"    class="tab-panel"></div>
+      <div id="tab-links"   class="tab-panel"></div>
+    </div>
+
+    <!-- ── PROFILE VIEW ── -->
+    <div id="viewProfile" style="display:none">
+      <button class="back-btn" onclick="goHome()">← Back to Home</button>
+      <div class="profile-hero">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar">A</div>
+          <button class="profile-avatar-edit" onclick="showToast('Photo upload coming soon!','info')">📷</button>
+        </div>
+        <div class="profile-hero-info">
+          <div class="profile-name" id="profileName">Admin</div>
+          <div class="profile-role">Premium Scholar 🏆</div>
+          <div class="profile-badges">
+            <span class="pbadge pbadge-gold">⭐ Top Learner</span>
+            <span class="pbadge pbadge-blue">📚 Active 7 days</span>
+            <span class="pbadge pbadge-green">✅ Verified</span>
+          </div>
+        </div>
+        <div class="profile-hero-stats">
+          <div class="pstat"><div class="pstat-n">42</div><div class="pstat-l">Courses Viewed</div></div>
+          <div class="pstat"><div class="pstat-n">128</div><div class="pstat-l">Videos Watched</div></div>
+          <div class="pstat"><div class="pstat-n">87%</div><div class="pstat-l">Quiz Accuracy</div></div>
+          <div class="pstat"><div class="pstat-n">15</div><div class="pstat-l">Day Streak 🔥</div></div>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Personal Info -->
+        <div class="profile-card">
+          <div class="pcard-header">
+            <span>👤 Personal Information</span>
+            <button class="pcard-edit-btn" onclick="toggleEdit('personalForm')">✏️ Edit</button>
+          </div>
+          <div id="personalForm" class="pcard-form">
+            <div class="pform-row">
+              <div class="pform-group">
+                <label>Full Name</label>
+                <input type="text" id="pFullName" value="Admin User" class="pform-input">
+              </div>
+              <div class="pform-group">
+                <label>Username</label>
+                <input type="text" id="pUsername" value="admin" class="pform-input">
+              </div>
+            </div>
+            <div class="pform-row">
+              <div class="pform-group">
+                <label>Email</label>
+                <input type="email" id="pEmail" value="admin@eduhub.in" class="pform-input">
+              </div>
+              <div class="pform-group">
+                <label>Phone</label>
+                <input type="tel" id="pPhone" value="+91 98765 43210" class="pform-input">
+              </div>
+            </div>
+            <div class="pform-row">
+              <div class="pform-group">
+                <label>State</label>
+                <select class="pform-input" id="pState">
+                  <option>Tamil Nadu</option><option>Kerala</option><option>Karnataka</option>
+                  <option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option>
+                  <option>Delhi</option><option>Uttar Pradesh</option><option>West Bengal</option>
+                  <option>Rajasthan</option><option>Gujarat</option><option>Bihar</option>
+                </select>
+              </div>
+              <div class="pform-group">
+                <label>Date of Birth</label>
+                <input type="date" id="pDob" value="2000-01-15" class="pform-input">
+              </div>
+            </div>
+            <button class="pform-save" onclick="saveProfile()">💾 Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Exam Goals -->
+        <div class="profile-card">
+          <div class="pcard-header"><span>🎯 My Exam Goals</span><button class="pcard-edit-btn" onclick="toggleEdit('goalForm')">✏️ Edit</button></div>
+          <div id="goalForm" class="pcard-form">
+            <div class="goal-tags" id="goalTags">
+              <span class="goal-tag active" onclick="toggleGoalTag(this)">UPSC</span>
+              <span class="goal-tag active" onclick="toggleGoalTag(this)">TNPSC Gr.2</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">NEET</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">JEE</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">SSC CGL</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">RRB NTPC</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">Banking PO</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">10th Board</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">12th Board</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">IBPS</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">CLAT</span>
+              <span class="goal-tag" onclick="toggleGoalTag(this)">CAT</span>
+            </div>
+            <div class="pform-group" style="margin-top:16px">
+              <label>Target Exam Year</label>
+              <select class="pform-input" id="pTargetYear">
+                <option>2025</option><option selected>2026</option><option>2027</option>
+              </select>
+            </div>
+            <div class="pform-group">
+              <label>Daily Study Hours Goal</label>
+              <input type="range" id="studyHours" min="1" max="12" value="4" oninput="updateHoursLabel(this.value)" class="pform-range">
+              <div class="range-label" id="hoursLabel">4 hours / day</div>
+            </div>
+            <button class="pform-save" onclick="saveProfile()">💾 Save Goals</button>
+          </div>
+        </div>
+
+        <!-- Learning Activity -->
+        <div class="profile-card full-width">
+          <div class="pcard-header"><span>📈 Learning Activity — Last 7 Days</span></div>
+          <div class="activity-chart">
+            <div class="act-bars" id="actBars"></div>
+            <div class="act-labels" id="actLabels"></div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="profile-card">
+          <div class="pcard-header"><span>🕐 Recently Viewed</span></div>
+          <div class="recent-list" id="recentList">
+            <div class="recent-item"><span class="ri-icon">📐</span><div><div class="ri-name">Mathematics — Class 10</div><div class="ri-time">2 hours ago</div></div></div>
+            <div class="recent-item"><span class="ri-icon">🧬</span><div><div class="ri-name">Biology — NEET Prep</div><div class="ri-time">Yesterday</div></div></div>
+            <div class="recent-item"><span class="ri-icon">🌏</span><div><div class="ri-name">Indian Polity — UPSC</div><div class="ri-time">2 days ago</div></div></div>
+            <div class="recent-item"><span class="ri-icon">⚡</span><div><div class="ri-name">Physics — Class 12</div><div class="ri-time">3 days ago</div></div></div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="profile-card">
+          <div class="pcard-header"><span>🏆 Achievements</span></div>
+          <div class="achievements-grid">
+            <div class="ach unlocked"><div class="ach-icon">🔥</div><div class="ach-name">7-Day Streak</div></div>
+            <div class="ach unlocked"><div class="ach-icon">📚</div><div class="ach-name">100 Videos</div></div>
+            <div class="ach unlocked"><div class="ach-icon">🧠</div><div class="ach-name">Quiz Master</div></div>
+            <div class="ach unlocked"><div class="ach-icon">⭐</div><div class="ach-name">Top 10%</div></div>
+            <div class="ach locked"><div class="ach-icon">👑</div><div class="ach-name">30-Day Streak</div></div>
+            <div class="ach locked"><div class="ach-icon">🎯</div><div class="ach-name">Perfect Score</div></div>
+            <div class="ach locked"><div class="ach-icon">🚀</div><div class="ach-name">Speed Learner</div></div>
+            <div class="ach locked"><div class="ach-icon">🌟</div><div class="ach-name">All Courses</div></div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="profile-card full-width">
+          <div class="pcard-header"><span>⚙️ Preferences</span></div>
+          <div class="settings-grid">
+            <div class="setting-row">
+              <div><div class="setting-name">Email Notifications</div><div class="setting-desc">Get updates on new content</div></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-name">Dark Mode</div><div class="setting-desc">Currently using dark theme</div></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-name">Auto-play Videos</div><div class="setting-desc">Play next video automatically</div></div>
+              <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-name">Quiz Reminders</div><div class="setting-desc">Daily quiz notifications</div></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════ AI CHAT ══════ -->
+<div class="ai-fab" id="aiFab" style="display:none" onclick="toggleChat()">
+  <div class="ai-fab-ring"></div>
+  🤖
+  <div class="ai-fab-dot"></div>
+</div>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="chat-head-avatar">🤖</div>
+    <div><div class="chat-head-name">EduBot AI</div><div class="chat-head-status"><span class="sdot"></span>Online · Powered by Claude</div></div>
+    <button class="chat-head-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">👋 Hi! I'm <strong>EduBot</strong> — your AI tutor. Ask me anything about UPSC, TNPSC, NEET, JEE, board exams, or any subject!</div>
+  </div>
+  <div class="typing-ind" id="typingIndicator">
+    <div class="td"></div><div class="td"></div><div class="td"></div>
+  </div>
+  <div class="quick-chips" id="quickReplies">
+    <span onclick="sendQuick('Explain the difference between UPSC and TNPSC exams')">🎯 UPSC vs TNPSC</span>
+    <span onclick="sendQuick('Give me NEET biology tips')">🧬 NEET tips</span>
+    <span onclick="sendQuick('How to crack SSC CGL exam?')">📋 SSC CGL</span>
+    <span onclick="sendQuick('Best strategy for 10th board exam preparation')">📚 10th Boards</span>
+  </div>
+  <div class="chat-input-row">
+    <textarea id="chatInput" placeholder="Ask about any subject or exam…" rows="1"
+      onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="chatSend" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ══════ SIDEBAR OVERLAY (mobile) ══════ -->
+<div class="sb-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+
+<!-- ══════ QUIZ MODAL ══════ -->
+<div class="modal-overlay" id="quizOverlay" onclick="closeQuizOverlay(event)">
+  <div class="quiz-modal" id="quizModal">
+    <div class="qm-header">
+      <div><div class="qm-tag">🧠 Quiz</div><div class="qm-title" id="quizModalTitle">Mathematics</div></div>
+      <button class="qm-close" onclick="closeQuiz()">✕</button>
+    </div>
+    <div class="qm-progress"><div class="qm-prog-bar" id="qmProgBar"></div></div>
+    <div class="qm-body" id="qmBody"></div>
+    <div class="qm-footer" id="qmFooter"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
